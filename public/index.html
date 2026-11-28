@@ -82,47 +82,20 @@
   <section class="section codev" id="co-dev" aria-labelledby="codev-title">
     <div class="wrap grid">
       <h2 class="section__title" id="codev-title">Co-dev</h2>
-      <div class="section__body section__body--wide">
-        <article class="game game--codev" aria-labelledby="stanley-title">
-          <div class="game__info">
-            <div class="game__name">
-              <h3 class="game__title" id="stanley-title">The Stanley Parable: Ultra Deluxe</h3>
-              <p class="game__meta">
-                <span class="label tag tag--signal">App Store Editors' Choice</span>
-                <span class="label"><span class="keep-case">iOS</span>, 2024</span>
-              </p>
-            </div>
-            <div class="game__text">
-              <p class="prose">We took it from PC and console to iPhone and iPad.</p>
-              <a class="link" href="https://apps.apple.com/app/id6479513152" target="_blank" rel="noopener noreferrer">View on the App Store</a>
-            </div>
-          </div>
-          <!-- Landscape screenshots of the iPhone version, from the App Store listing, on a black phone shape
-               (media/stanley/phone.svg). With JS they fade from one to the next and the small pictures
-               pick one. Without JS the screen scrolls sideways. -->
-          <div class="reel slideshow">
-            <div class="phone">
-              <div class="phone__screen" tabindex="0" role="group" aria-label="Screenshots of the iPhone version">
-                <ul class="slides" role="list">
-                <li class="slide"><img src="media/stanley/office-800.jpg" srcset="media/stanley/office-800.jpg 800w, media/stanley/office-1600.jpg 1600w" sizes="(max-width: 960px) 90vw, 1160px" width="1600" height="738" loading="lazy" decoding="async" alt="An office floor with desks and numbered doors, with the touch controls on screen"></li>
-                <li class="slide"><img src="media/stanley/monitors-800.jpg" srcset="media/stanley/monitors-800.jpg 800w, media/stanley/monitors-1600.jpg 1600w" sizes="(max-width: 960px) 90vw, 1160px" width="1600" height="738" loading="lazy" decoding="async" alt="A round room walled with hundreds of surveillance monitors, with the touch controls on screen"></li>
-                <li class="slide"><img src="media/stanley/control-800.jpg" srcset="media/stanley/control-800.jpg 800w, media/stanley/control-1600.jpg 1600w" sizes="(max-width: 960px) 90vw, 1160px" width="1600" height="738" loading="lazy" decoding="async" alt="A dark control room with a giant screen that reads: Mind controls idle, awaiting input, with the touch controls on screen"></li>
-                <li class="slide"><img src="media/stanley/closet-800.jpg" srcset="media/stanley/closet-800.jpg 800w, media/stanley/closet-1600.jpg 1600w" sizes="(max-width: 960px) 90vw, 1160px" width="1600" height="738" loading="lazy" decoding="async" alt="A green lounge with a broom closet door, a baby and a banner that reads: We care about you Stanley!, with the touch controls on screen"></li>
-                <li class="slide"><img src="media/stanley/arch-800.jpg" srcset="media/stanley/arch-800.jpg 800w, media/stanley/arch-1600.jpg 1600w" sizes="(max-width: 960px) 90vw, 1160px" width="1600" height="738" loading="lazy" decoding="async" alt="A dim stone hall with light pouring through an arched doorway, with the touch controls on screen"></li>
-                </ul>
-              </div>
-            </div>
-            <ul class="slideshow__thumbs" role="list" hidden>
-              <li><button class="slideshow__thumb" type="button" aria-label="Show screenshot 1 of 5"><img src="media/stanley/office-800.jpg" width="800" height="369" loading="lazy" decoding="async" alt=""></button></li>
-              <li><button class="slideshow__thumb" type="button" aria-label="Show screenshot 2 of 5"><img src="media/stanley/monitors-800.jpg" width="800" height="369" loading="lazy" decoding="async" alt=""></button></li>
-              <li><button class="slideshow__thumb" type="button" aria-label="Show screenshot 3 of 5"><img src="media/stanley/control-800.jpg" width="800" height="369" loading="lazy" decoding="async" alt=""></button></li>
-              <li><button class="slideshow__thumb" type="button" aria-label="Show screenshot 4 of 5"><img src="media/stanley/closet-800.jpg" width="800" height="369" loading="lazy" decoding="async" alt=""></button></li>
-              <li><button class="slideshow__thumb" type="button" aria-label="Show screenshot 5 of 5"><img src="media/stanley/arch-800.jpg" width="800" height="369" loading="lazy" decoding="async" alt=""></button></li>
-            </ul>
-          </div>
-          </div>
-        </article>
-      </div>
+      <dl class="section__body services">
+        <div class="service">
+          <dt>Ports</dt>
+          <dd>We take games from PC and console to iPhone and iPad.</dd>
+        </div>
+        <div class="service">
+          <dt>Online multiplayer</dt>
+          <dd>We write network code and add online play to games.</dd>
+        </div>
+        <div class="service">
+          <dt>Unity</dt>
+          <dd>We build gameplay and systems in Unity, inside your team or next to it.</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
@@ -178,7 +151,7 @@
           <div class="person__text">
             <h3 class="person__name">Jan Stroetmann</h3>
             <p class="label">Founder</p>
-            <p class="person__bio">Has shipped games for over ten years, including The Stanley Parable at Crows Crows Crows. Started Digimeister in 2022 to make multiplayer games.</p>
+            <p class="person__bio">Has shipped games for over ten years, most recently at Crows Crows Crows. Started Digimeister in 2022 to make multiplayer games.</p>
           </div>
         </li>
         <li class="person">
@@ -282,51 +255,6 @@
         fallback();
       }
     });
-  });
-
-  // Slideshow: the screenshots fade from one to the next every few seconds; the small pictures pick one.
-  // It waits while the pointer or the keyboard focus is on it, while it is off screen or the tab is hidden.
-  // Reduced motion: no autoplay.
-  document.querySelectorAll('.slideshow').forEach(function (show) {
-    var screen = show.querySelector('.phone__screen');
-    var slides = show.querySelectorAll('.slide');
-    var thumbs = show.querySelectorAll('.slideshow__thumb');
-    var at = 0, timer = null, hover = false, focus = false, seen = !('IntersectionObserver' in window);
-    var go = function (to) {
-      at = (to + slides.length) % slides.length;
-      slides.forEach(function (li, i) {
-        li.classList.toggle('is-active', i === at);
-        if (i === at) li.removeAttribute('aria-hidden'); else li.setAttribute('aria-hidden', 'true');
-      });
-      thumbs.forEach(function (t, i) {
-        if (i === at) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
-      });
-    };
-    var plan = function () {
-      clearTimeout(timer);
-      if (reduce || hover || focus || !seen || document.hidden) return;
-      timer = setTimeout(function () { go(at + 1); plan(); }, 4000);
-    };
-    show.classList.add('is-fading');
-    screen.scrollLeft = 0;
-    screen.removeAttribute('tabindex');
-    show.querySelector('.slideshow__thumbs').hidden = false;
-    thumbs.forEach(function (t, i) {
-      t.addEventListener('click', function () { go(i); plan(); });
-    });
-    show.addEventListener('mouseenter', function () { hover = true; plan(); });
-    show.addEventListener('mouseleave', function () { hover = false; plan(); });
-    show.addEventListener('focusin', function () { focus = true; plan(); });
-    show.addEventListener('focusout', function () { focus = false; plan(); });
-    document.addEventListener('visibilitychange', plan);
-    if (!seen) {
-      new IntersectionObserver(function (entries) {
-        seen = entries[0].isIntersecting;
-        plan();
-      }, { threshold: 0.35 }).observe(screen);
-    }
-    go(0);
-    plan();
   });
 
   // Stills: open the large image in a dialog. Without <dialog> the link opens the file.

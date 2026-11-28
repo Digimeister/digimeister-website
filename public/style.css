@@ -424,13 +424,36 @@ a { color: inherit; }
 }
 
 /* ---------- Co-dev ---------- */
-/* The project uses the same block as Moonrangers (.game), on Paper. */
-.game--codev .game__title {
-  font-size: clamp(32px, 3.6vw, 48px);
-  line-height: 1.04;
-  text-wrap: balance;
+/* What we do for other studios, as rows. The columns match the Moonrangers block below:
+   name from page column 4, text from page column 9. */
+.services { margin: 0; }
+@media (min-width: 961px) {
+  /* puts the first row on the baseline of the section title */
+  .services { margin-top: 11px; }
 }
-.game--codev .game__text .prose { color: var(--fg-muted); }
+.service {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: baseline;
+  padding-block: 22px;
+  border-top: 1px solid var(--rule);
+}
+.service:first-child { border-top: 0; padding-top: 0; }
+.service:last-child { padding-bottom: 0; }
+.service dt {
+  grid-column: 1 / span 5;
+  font-family: var(--dm-font-display);
+  font-weight: 800;
+  font-size: var(--fs-h3);
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+.service dd {
+  grid-column: 6 / span 4;
+  margin: 0;
+  color: var(--fg-muted);
+}
 
 /* ---------- Games ---------- */
 .games .section__title { color: var(--dm-paper); }
@@ -498,87 +521,6 @@ a { color: inherit; }
   object-fit: cover;
   border-radius: var(--dm-radius-card);
   background: rgba(246, 245, 242, .04);
-}
-
-/* Stanley slideshow: a black phone shape (the background image) with the screenshots on its screen.
-   The numbers are the screen's place in phone.svg: 24,24 1398x645 of 1446x693, corner radius 74. */
-.phone {
-  position: relative;
-  aspect-ratio: 1446 / 693;
-  background: url("media/stanley/phone.svg") center / 100% 100% no-repeat;
-}
-.phone__screen {
-  position: absolute;
-  left: 1.66%;
-  top: 3.463%;
-  width: 96.68%;
-  height: 93.07%;
-  border-radius: 5.29% / 11.47%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  background: #000;
-  --focus-edge: var(--dm-signal);
-}
-.phone__screen::-webkit-scrollbar { display: none; }
-.phone__screen:focus-visible { border-radius: 5.29% / 11.47%; outline-offset: -2px; box-shadow: none; }
-.slides {
-  display: flex;
-  height: 100%;
-}
-.slide {
-  flex: 0 0 100%;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-}
-.slide img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* With the script: the slides lie on top of each other and the active one fades in */
-.is-fading .phone__screen { overflow: hidden; }
-.is-fading .slides { display: grid; }
-.is-fading .slide {
-  grid-area: 1 / 1;
-  min-height: 0;
-  opacity: 0;
-  transition: opacity .7s ease;
-}
-.is-fading .slide.is-active { opacity: 1; }
-
-/* Small pictures under the phone: the one on screen is opaque, the others are see-through */
-.slideshow__thumbs {
-  display: flex;
-  justify-content: center;
-  gap: clamp(8px, 1.2vw, 14px);
-  margin-top: clamp(14px, 2vw, 24px);
-}
-.slideshow__thumbs[hidden] { display: none; }
-.slideshow__thumbs li { flex: 0 1 132px; min-width: 0; }
-.slideshow__thumb {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  cursor: pointer;
-  opacity: .35;
-  transition: opacity .3s ease;
-}
-.slideshow__thumb:hover { opacity: .7; }
-.slideshow__thumb[aria-current] { opacity: 1; }
-.slideshow__thumb:focus-visible { border-radius: 8px; }
-.slideshow__thumb img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
 }
 
 .game__info {
@@ -787,6 +729,9 @@ a { color: inherit; }
 }
 
 @media (max-width: 720px) {
+  .service { padding-block: 18px; }
+  .service dt, .service dd { grid-column: 1 / -1; }
+  .service dd { margin-top: 6px; }
   :root { --header-h: 60px; --fs-body: 16px; }
   .site-header__row { gap: 12px; }
   .logo-lockup { display: none; }
